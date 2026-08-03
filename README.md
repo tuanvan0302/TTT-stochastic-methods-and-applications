@@ -27,7 +27,7 @@ Bài toán vì vậy thuộc nhóm **học máy không giám sát trên dữ li�
 - Lựa chọn số trạng thái tối ưu bằng AIC, BIC và tính khả diễn giải tài chính.
 - Phân tích lợi suất, rủi ro, ma trận chuyển trạng thái và thời gian lưu trú của từng chế độ.
 - Kiểm tra độ ổn định và khả năng tổng quát hóa bằng walk-forward validation.
-- So sánh Gaussian HMM với các phương pháp nền đơn giản hơn, như K-means hoặc Gaussian Mixture Model (GMM).
+- So sánh Gaussian HMM với Markov-Switching AR và các mô hình nền GMM, Time-Series K-means.
 - Trực quan hóa các trạng thái trên biểu đồ giá và chuỗi thời gian.
 
 ## Dữ liệu và đặc trưng đầu vào
@@ -61,40 +61,36 @@ Số trạng thái và ý nghĩa thực tế sẽ được xác định từ d�
 
 ## Phương pháp và phân công nhóm
 
-> **Phạm vi riêng:** tiền xử lý dữ liệu và xây dựng đặc trưng đầu vào được thực hiện riêng. Sau đó, cả ba thành viên dùng **cùng một bộ dữ liệu đặc trưng, cùng khoảng thời gian và cùng cách chia dữ liệu theo thời gian** để kết quả có thể so sánh công bằng.
+> **Phạm vi riêng:** tiền xử lý dữ liệu và xây dựng đặc trưng đầu vào được thực hiện riêng. Sau đó, cả ba thành viên dùng cùng bộ dữ liệu, cùng tập đặc trưng, cùng khoảng thời gian và cùng cách chia walk-forward để bảo đảm kết quả có thể so sánh công bằng.
 
-Công việc được chia theo **thuật toán**, không chia theo từng bước. Vì vậy, mỗi người chịu trách nhiệm toàn bộ quy trình thực nghiệm của thuật toán mình phụ trách: thiết lập thí nghiệm, huấn luyện, chọn siêu tham số, suy luận/phân cụm, đánh giá và trực quan hóa.
+Công việc được chia theo thuật toán. Mỗi thành viên tự chịu trách nhiệm **toàn bộ quy trình thực nghiệm** của phần mình: cấu hình, huấn luyện, chọn siêu tham số, suy luận/phân cụm, đánh giá walk-forward, trực quan hóa và nhận xét.
 
-| Thành viên | Thuật toán phụ trách | Vai trò trong đề tài |
+| Thành viên | Thuật toán phụ trách | Lý do cân bằng |
 | --- | --- | --- |
-| Người 1 | Gaussian Hidden Markov Model (Gaussian HMM) | Mô hình chính để phát hiện trạng thái ẩn và sự chuyển đổi theo thời gian |
-| Người 2 | Gaussian Mixture Model (GMM) | Mô hình nền xác suất, không mô hình hóa phụ thuộc thời gian |
-| Người 3 | K-means | Mô hình nền phân cụm đơn giản, dùng làm mốc so sánh |
+| Người 1 | Gaussian Hidden Markov Model (Gaussian HMM) | Mô hình chính, phát hiện trạng thái ẩn và mô hình hóa chuyển tiếp theo thời gian |
+| Người 2 | Markov-Switching Autoregression (MS-AR) | Mô hình chế độ thị trường có phụ thuộc thời gian, độ sâu tương đương HMM |
+| Người 3 | Gaussian Mixture Model (GMM) + Time-Series K-means với DTW | Hai mô hình nền được gộp để cân bằng khối lượng với hai mô hình chuỗi thời gian |
 
-### Quy trình thực nghiệm chung cho mỗi người
+### Quy trình bắt buộc cho tất cả thành viên
 
-Mỗi thành viên phải hoàn thành đầy đủ các bước sau cho thuật toán được giao:
-
-1. Nhận bộ dữ liệu đặc trưng đã tiền xử lý và xác định cấu hình thí nghiệm.
-2. Thử nhiều giá trị siêu tham số, đặc biệt là số trạng thái/cụm từ 2 đến 5.
-3. Huấn luyện thuật toán với nhiều lần khởi tạo khi phù hợp.
+1. Nhận dữ liệu đặc trưng đã tiền xử lý; giữ cùng tập huấn luyện/kiểm tra và các cửa sổ walk-forward.
+2. Thử nhiều cấu hình, số trạng thái/cụm và nhiều lần khởi tạo khi phù hợp.
+3. Huấn luyện mô hình, lưu tham số, nhãn/xác suất và log kết quả thí nghiệm.
 4. Chọn cấu hình tốt nhất bằng tiêu chí phù hợp với thuật toán.
-5. Sinh nhãn trạng thái/cụm và các xác suất liên quan nếu mô hình hỗ trợ.
-6. Đánh giá kết quả trên dữ liệu theo thời gian, bao gồm tính ổn định, khả năng diễn giải tài chính và kiểm tra walk-forward.
-7. Trực quan hóa trạng thái/cụm trên biểu đồ giá, lợi suất và các đặc trưng.
-8. Viết nhận xét về ưu điểm, hạn chế và ý nghĩa tài chính của kết quả.
+5. Đánh giá ngoài mẫu bằng walk-forward validation.
+6. Phân tích lợi suất, biến động, khối lượng và khả năng diễn giải tài chính của trạng thái/cụm.
+7. Trực quan hóa kết quả theo thời gian; viết nhận xét về ưu điểm và hạn chế của thuật toán.
 
 ### Người 1 — Gaussian Hidden Markov Model (Gaussian HMM)
 
 **Mục tiêu:** phát hiện trạng thái ẩn của thị trường và mô hình hóa xác suất chuyển đổi giữa các trạng thái theo thời gian.
 
-1. Huấn luyện Gaussian HMM bằng thuật toán **Baum–Welch** với 2–5 trạng thái.
+1. Huấn luyện Gaussian HMM bằng **Baum–Welch** với 2–5 trạng thái và nhiều lần khởi tạo.
 2. Chọn số trạng thái bằng **AIC/BIC**, log-likelihood và khả năng diễn giải.
 3. Dùng **Viterbi** để tìm chuỗi trạng thái có xác suất cao nhất.
 4. Dùng **Forward–Backward** để tính xác suất hậu nghiệm của từng trạng thái.
 5. Phân tích ma trận chuyển trạng thái, xác suất duy trì và thời gian lưu trú kỳ vọng.
-6. Đánh giá bằng walk-forward validation; phân tích lợi suất, biến động và mức độ ổn định của từng trạng thái.
-7. Trực quan hóa chuỗi trạng thái, xác suất hậu nghiệm, ma trận chuyển và đặc trưng theo trạng thái.
+6. Đánh giá walk-forward, thống kê lợi suất/biến động theo trạng thái và trực quan hóa kết quả.
 
 Với xác suất tự chuyển `pᵢᵢ`, thời gian lưu trú kỳ vọng là:
 
@@ -102,45 +98,44 @@ Với xác suất tự chuyển `pᵢᵢ`, thời gian lưu trú kỳ vọng là
 E[Dᵢ] = 1 / (1 − pᵢᵢ)
 ```
 
-**Bàn giao:** mô hình HMM tốt nhất, bảng AIC/BIC, chuỗi Viterbi, xác suất hậu nghiệm, ma trận chuyển, kết quả đánh giá và biểu đồ.
+**Bàn giao:** mô hình HMM tốt nhất, bảng AIC/BIC, chuỗi Viterbi, xác suất hậu nghiệm, ma trận chuyển, kết quả walk-forward và biểu đồ.
 
-### Người 2 — Gaussian Mixture Model (GMM)
+### Người 2 — Markov-Switching Autoregression (MS-AR)
 
-**Mục tiêu:** phân cụm các chế độ thị trường dựa trên phân phối Gaussian hỗn hợp, làm mô hình nền xác suất để so sánh với HMM.
+**Mục tiêu:** mô hình hóa lợi suất như một chuỗi tự hồi quy, trong đó các tham số thay đổi theo chế độ thị trường ẩn.
 
-1. Huấn luyện GMM với 2–5 thành phần Gaussian bằng thuật toán **Expectation–Maximization (EM)**.
-2. Thử các kiểu ma trận hiệp phương sai (`full`, `tied`, `diag`, `spherical`) và nhiều lần khởi tạo.
-3. Chọn cấu hình bằng **AIC/BIC**, log-likelihood và tính ổn định của các cụm.
-4. Sinh nhãn cụm và xác suất thuộc cụm của từng quan sát.
-5. Phân tích thống kê lợi suất, biến động và các đặc trưng theo từng cụm; diễn giải cụm như các chế độ thị trường.
-6. Đánh giá bằng walk-forward validation và so sánh mức độ ổn định với HMM, lưu ý rằng GMM không mô hình hóa chuyển tiếp theo thời gian.
-7. Trực quan hóa cụm theo thời gian, phân phối đặc trưng và xác suất thuộc cụm.
+1. Xây dựng các mô hình MS-AR với 2–5 chế độ và các bậc trễ khác nhau.
+2. Thử cấu hình có/không thay đổi trung bình, phương sai hoặc hệ số tự hồi quy giữa các chế độ.
+3. Chọn cấu hình bằng **AIC/BIC**, log-likelihood, kiểm tra hội tụ và khả năng diễn giải.
+4. Trích xuất xác suất lọc (*filtered probability*) và xác suất làm trơn (*smoothed probability*) của từng chế độ.
+5. Phân tích ma trận chuyển tiếp, mức lợi suất, độ biến động và tính bền vững của mỗi chế độ.
+6. Đánh giá walk-forward; trực quan hóa chế độ theo thời gian và so sánh với Gaussian HMM.
 
-**Bàn giao:** cấu hình GMM tốt nhất, bảng AIC/BIC, nhãn cụm, xác suất thuộc cụm, kết quả đánh giá và biểu đồ.
+**Bàn giao:** cấu hình MS-AR tốt nhất, bảng AIC/BIC, xác suất chế độ, ma trận chuyển, kết quả walk-forward và biểu đồ.
 
-### Người 3 — K-means
+### Người 3 — Gaussian Mixture Model (GMM) và Time-Series K-means với DTW
 
-**Mục tiêu:** xây dựng mốc phân cụm đơn giản để kiểm tra mức độ cần thiết của mô hình xác suất và cấu trúc thời gian trong HMM.
+**Mục tiêu:** xây dựng hai mô hình nền phân cụm để kiểm tra mức độ cần thiết của mô hình xác suất và phụ thuộc thời gian trong Gaussian HMM/MS-AR.
 
-1. Huấn luyện K-means với số cụm từ 2 đến 5 và nhiều random seed.
-2. Chọn số cụm bằng **inertia**, **silhouette score** và tính diễn giải của cụm.
-3. Sinh nhãn cụm cho toàn bộ chuỗi dữ liệu.
-4. Phân tích tâm cụm và thống kê lợi suất, biến động, khối lượng theo từng cụm.
-5. Đánh giá bằng walk-forward validation, kiểm tra độ ổn định của cụm qua các cửa sổ thời gian.
-6. So sánh kết quả với HMM và GMM về độ rõ ràng của chế độ thị trường, tính ổn định và khả năng diễn giải.
-7. Trực quan hóa cụm theo thời gian, tâm cụm và phân phối các đặc trưng.
+1. Huấn luyện **GMM** với 2–5 thành phần Gaussian, nhiều lần khởi tạo và các kiểu hiệp phương sai khác nhau.
+2. Chọn GMM bằng AIC/BIC, log-likelihood, độ ổn định và tính diễn giải của cụm; xuất nhãn và xác suất thuộc cụm.
+3. Chia chuỗi dữ liệu thành các cửa sổ thời gian phù hợp để tạo đầu vào cho **Time-Series K-means**.
+4. Huấn luyện Time-Series K-means với khoảng cách **Dynamic Time Warping (DTW)**, thử nhiều số cụm và nhiều lần khởi tạo.
+5. Chọn số cụm bằng inertia, silhouette score, độ ổn định và khả năng diễn giải của mẫu hình thời gian.
+6. Đánh giá riêng GMM và Time-Series K-means bằng walk-forward; phân tích lợi suất, biến động và độ ổn định của cụm.
+7. Trực quan hóa cụm, tâm/mẫu chuỗi đại diện và so sánh hai baseline với Gaussian HMM và MS-AR.
 
-**Bàn giao:** cấu hình K-means tốt nhất, bảng inertia/silhouette score, nhãn cụm, kết quả đánh giá và biểu đồ.
+**Bàn giao:** cấu hình GMM và Time-Series K-means tốt nhất, bảng AIC/BIC/inertia/silhouette, nhãn/xác suất, kết quả walk-forward và biểu đồ.
 
 ### Nguyên tắc tổng hợp kết quả
 
-Cả nhóm sử dụng cùng bộ chỉ số mô tả cho từng trạng thái/cụm: lợi suất trung bình, độ biến động, khối lượng và tỷ lệ xuất hiện. Phần kết luận sẽ so sánh Gaussian HMM, GMM và K-means theo các tiêu chí:
+Cả nhóm dùng chung các chỉ số mô tả cho từng trạng thái/cụm: lợi suất trung bình, độ biến động, khối lượng, tỷ lệ xuất hiện và độ ổn định ngoài mẫu. Báo cáo cuối cùng so sánh Gaussian HMM, MS-AR, GMM và Time-Series K-means theo:
 
-- chất lượng phân tách và tính ổn định của trạng thái/cụm;
+- chất lượng và độ ổn định của trạng thái/cụm;
 - khả năng diễn giải các chế độ thị trường;
-- khả năng biểu diễn sự liên tục theo thời gian;
-- kết quả trong walk-forward validation;
-- ưu điểm và hạn chế của từng thuật toán.
+- khả năng biểu diễn phụ thuộc và chuyển đổi theo thời gian;
+- kết quả walk-forward validation;
+- độ phức tạp, ưu điểm và hạn chế của từng thuật toán.
 ## Đầu ra mong đợi
 
 - Chuỗi trạng thái thị trường theo thời gian.
@@ -161,7 +156,7 @@ Cả nhóm sử dụng cùng bộ chỉ số mô tả cho từng trạng thái/c
 
 - Python
 - `pandas`, `numpy`, `scikit-learn`
-- `hmmlearn`
+- `hmmlearn`, `statsmodels`, `tslearn`
 - `matplotlib`, `seaborn`
 - Jupyter Notebook
 
@@ -210,6 +205,7 @@ Kết quả chỉ phục vụ mục đích nghiên cứu và học thuật, khô
 ## Nhận xét độ khó
 
 Đề tài ở mức **khá đến nâng cao (4/5)**, cân bằng giữa lý thuyết, lập trình và trực quan hóa. Dữ liệu và mã nguồn nền tương đối đầy đủ, phù hợp để xây dựng dự án có chiều sâu với rủi ro triển khai vừa phải.
+
 
 
 
