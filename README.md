@@ -11,22 +11,45 @@ Dự án sử dụng **Mô hình Markov ẩn Gaussian** (*Gaussian Hidden Markov
 | Code tham khảo | [hidden-regime/hidden-regime](https://github.com/hidden-regime/hidden-regime), [hmmlearn/hmmlearn](https://github.com/hmmlearn/hmmlearn) |
 | Độ khó | Khá đến nâng cao – 4/5 |
 
+## Mô tả bài toán
+
+Bài toán hướng tới việc **phát hiện và đánh giá các trạng thái ẩn của thị trường tài chính** từ dữ liệu giao dịch theo thời gian bằng mô hình **Markov ẩn Gaussian** (*Gaussian Hidden Markov Model – Gaussian HMM*).
+
+Trong thực tế, thị trường có thể ở nhiều chế độ như tăng trưởng, suy giảm, đi ngang hoặc biến động mạnh. Những chế độ này không được ghi nhận trực tiếp và không có nhãn sẵn; thay vào đó, dữ liệu chỉ chứa các đại lượng quan sát như giá mở cửa, giá cao nhất, giá thấp nhất, giá đóng cửa, khối lượng giao dịch, chỉ báo kỹ thuật và điểm tâm lý thị trường.
+
+Bài toán vì vậy thuộc nhóm **học máy không giám sát trên dữ liệu chuỗi thời gian**. Gaussian HMM được dùng để suy luận trạng thái thị trường ở từng thời điểm, đồng thời mô hình hóa cách thị trường chuyển đổi giữa các trạng thái đó.
+
 ## Mục tiêu
 
-- Xây dựng đặc trưng thị trường: log return, biến động cuộn, biên độ giá và thay đổi khối lượng.
-- Huấn luyện Gaussian HMM để suy luận trạng thái ẩn theo thời gian.
-- Diễn giải các trạng thái bằng lợi suất, biến động và xác suất chuyển trạng thái.
-- Chọn số trạng thái phù hợp bằng BIC.
-- Đánh giá độ ổn định bằng walk-forward validation.
-- Trực quan hóa trạng thái trên biểu đồ giá.
+- Tiền xử lý dữ liệu giao dịch và xây dựng bộ đặc trưng tài chính phù hợp.
+- Huấn luyện Gaussian HMM với các số lượng trạng thái khác nhau.
+- Suy luận trạng thái thị trường tại mỗi thời điểm bằng chuỗi Viterbi và xác suất hậu nghiệm.
+- Lựa chọn số trạng thái tối ưu bằng AIC, BIC và tính khả diễn giải tài chính.
+- Phân tích lợi suất, rủi ro, ma trận chuyển trạng thái và thời gian lưu trú của từng chế độ.
+- Kiểm tra độ ổn định và khả năng tổng quát hóa bằng walk-forward validation.
+- So sánh Gaussian HMM với các phương pháp nền đơn giản hơn, như K-means hoặc Gaussian Mixture Model (GMM).
+- Trực quan hóa các trạng thái trên biểu đồ giá và chuỗi thời gian.
+
+## Dữ liệu và đặc trưng đầu vào
+
+Bộ dữ liệu **Stock Market Dataset for Predictive Analysis** trên Kaggle được sử dụng làm nguồn dữ liệu chính. Tùy các cột sẵn có, bộ đặc trưng có thể gồm:
+
+- lợi suất giá cổ phiếu, ưu tiên log return;
+- độ biến động của lợi suất theo cửa sổ thời gian;
+- biên độ dao động giá trong ngày;
+- mức thay đổi khối lượng giao dịch;
+- các chỉ báo kỹ thuật như RSI và MACD;
+- điểm tâm lý thị trường (nếu bộ dữ liệu có cung cấp).
+
+Mỗi quan sát là một vector đặc trưng tại một thời điểm. Gaussian HMM giả định rằng vector này được sinh ra từ một phân phối Gaussian riêng, tương ứng với trạng thái thị trường ẩn tại thời điểm đó.
 
 ## Mô hình
 
 Quan sát tại thời điểm \(t\), ký hiệu \(X_t\), được sinh ra từ trạng thái ẩn \(Z_t\). Chuỗi trạng thái tuân theo chuỗi Markov, còn phân phối quan sát của mỗi trạng thái là Gaussian đa biến:
 
-\[
-P(Z_t \mid Z_{t-1}), \qquad X_t \mid Z_t = k \sim \mathcal{N}(\mu_k, \Sigma_k)
-\]
+```text
+P(Zₜ | Zₜ₋₁), với Xₜ | Zₜ = k ~ N(μₖ, Σₖ)
+```
 
 | Trạng thái | Diễn giải dự kiến |
 | --- | --- |
@@ -46,13 +69,30 @@ Số trạng thái và ý nghĩa thực tế sẽ được xác định từ d�
 6. So sánh các mô hình 2–5 trạng thái bằng **BIC**.
 7. Kiểm tra ngoài mẫu bằng **walk-forward validation**.
 8. Phân tích ma trận chuyển trạng thái và thời gian lưu trú kỳ vọng.
+9. So sánh với K-means hoặc GMM để làm rõ lợi ích của việc mô hình hóa phụ thuộc theo thời gian.
 
 Với xác suất tự chuyển \(p_{ii}\), thời gian lưu trú kỳ vọng của trạng thái \(i\) là:
 
-\[
-E[D_i] = \frac{1}{1 - p_{ii}}
-\]
+```text
+E[Dᵢ] = 1 / (1 − pᵢᵢ)
+```
 
+## Đầu ra mong đợi
+
+- Chuỗi trạng thái thị trường theo thời gian.
+- Xác suất thuộc về từng trạng thái tại mỗi thời điểm.
+- Ma trận xác suất chuyển trạng thái.
+- Thời gian lưu trú kỳ vọng của từng trạng thái.
+- Thống kê mô tả (lợi suất, biến động, khối lượng) cho từng chế độ thị trường.
+- Biểu đồ giá được tô màu theo trạng thái và bảng so sánh các mô hình.
+
+## Câu hỏi nghiên cứu
+
+- Thị trường có thể được phân chia thành bao nhiêu trạng thái hợp lý?
+- Mỗi trạng thái khác nhau như thế nào về lợi suất và mức độ rủi ro?
+- Trạng thái nào có xu hướng duy trì lâu nhất?
+- Khi thị trường đang ở một trạng thái, xác suất chuyển sang trạng thái khác là bao nhiêu?
+- Các trạng thái được phát hiện có ý nghĩa về mặt tài chính hay không?
 ## Công nghệ dự kiến
 
 - Python
@@ -106,3 +146,5 @@ Kết quả chỉ phục vụ mục đích nghiên cứu và học thuật, khô
 ## Nhận xét độ khó
 
 Đề tài ở mức **khá đến nâng cao (4/5)**, cân bằng giữa lý thuyết, lập trình và trực quan hóa. Dữ liệu và mã nguồn nền tương đối đầy đủ, phù hợp để xây dựng dự án có chiều sâu với rủi ro triển khai vừa phải.
+
+
