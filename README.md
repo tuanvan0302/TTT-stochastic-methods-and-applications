@@ -249,9 +249,3 @@ Kết quả chỉ phục vụ mục đích nghiên cứu và học thuật, khô
 
 Đề tài ở mức **khá đến nâng cao (4/5)**, cân bằng giữa lý thuyết, lập trình và trực quan hóa. Dữ liệu và mã nguồn nền tương đối đầy đủ, phù hợp để xây dựng dự án có chiều sâu với rủi ro triển khai vừa phải.
 
-
-
-
-
-
-
