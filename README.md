@@ -162,23 +162,66 @@ Cả nhóm dùng chung các chỉ số mô tả cho từng trạng thái/cụm: 
 
 ## Cấu trúc dự án đề xuất
 
+Cấu trúc được tách theo thuật toán để mỗi thành viên sở hữu một vùng mã nguồn độc lập. Nhờ vậy, các thành viên không cần cùng sửa một file huấn luyện, đánh giá hoặc trực quan hóa.
+
 ```text
 .
 ├── data/
-│   ├── raw/                 # Dữ liệu gốc từ Kaggle
-│   └── processed/           # Dữ liệu đã làm sạch và tạo đặc trưng
-├── notebooks/               # Khám phá dữ liệu, thử nghiệm mô hình
+│   ├── raw/                              # Dữ liệu gốc từ Kaggle
+│   └── processed/                        # Dữ liệu/đặc trưng đã tiền xử lý (dùng chung, chỉ đọc)
+├── configs/
+│   ├── hmm.yaml                          # Cấu hình thí nghiệm Gaussian HMM — Người 1
+│   ├── msar.yaml                         # Cấu hình thí nghiệm MS-AR — Người 2
+│   └── baselines.yaml                    # Cấu hình GMM, Time-Series K-means — Người 3
 ├── src/
-│   ├── data_processing.py   # Đọc, làm sạch, tạo đặc trưng
-│   ├── train_hmm.py         # Huấn luyện và chọn mô hình
-│   ├── evaluate.py          # Walk-forward validation
-│   └── visualize.py         # Trực quan hóa kết quả
-├── models/                  # Mô hình đã huấn luyện
-├── reports/                 # Biểu đồ, bảng kết quả, báo cáo
+│   ├── gaussian_hmm/                     # Người 1 sở hữu hoàn toàn
+│   │   ├── train.py                      # Baum–Welch, chọn số trạng thái
+│   │   ├── inference.py                  # Viterbi, Forward–Backward
+│   │   ├── evaluate.py                   # Walk-forward và thống kê trạng thái
+│   │   └── visualize.py                  # Biểu đồ trạng thái, chuyển tiếp
+│   ├── msar/                             # Người 2 sở hữu hoàn toàn
+│   │   ├── train.py                      # Huấn luyện Markov-Switching AR
+│   │   ├── inference.py                  # Xác suất filtered/smoothed
+│   │   ├── evaluate.py                   # Walk-forward và phân tích chế độ
+│   │   └── visualize.py                  # Biểu đồ chế độ, xác suất
+│   ├── baselines/                        # Người 3 sở hữu hoàn toàn
+│   │   ├── gmm.py                        # Huấn luyện, chọn GMM, đánh giá
+│   │   ├── ts_kmeans.py                  # Time-Series K-means với DTW
+│   │   ├── evaluate.py                   # Walk-forward và độ ổn định cụm
+│   │   └── visualize.py                  # Biểu đồ cụm và mẫu chuỗi
+│   └── shared/                           # Tiện ích dùng chung, hạn chế chỉnh sửa
+│       ├── data_io.py                    # Đọc dữ liệu đã xử lý
+│       ├── splits.py                     # Quy tắc chia cửa sổ walk-forward
+│       └── metrics.py                    # Các chỉ số/bảng thống kê dùng chung
+├── notebooks/
+│   ├── 01_gaussian_hmm.ipynb             # Người 1
+│   ├── 02_msar.ipynb                     # Người 2
+│   └── 03_baselines.ipynb                # Người 3
+├── models/
+│   ├── gaussian_hmm/
+│   ├── msar/
+│   └── baselines/
+├── reports/
+│   ├── figures/
+│   │   ├── gaussian_hmm/
+│   │   ├── msar/
+│   │   └── baselines/
+│   └── tables/
+├── tests/
+│   ├── gaussian_hmm/
+│   ├── msar/
+│   └── baselines/
 ├── requirements.txt
 └── README.md
 ```
 
+### Quy ước làm việc nhóm
+
+- Mỗi người chỉ chỉnh sửa thư mục thuật toán mình phụ trách trong `src/`, `configs/`, `notebooks/`, `models/`, `reports/figures/` và `tests/` tương ứng.
+- `data/processed/` là đầu vào dùng chung sau tiền xử lý; không ghi đè dữ liệu của nhau.
+- Các tệp trong `src/shared/` là “hợp đồng dùng chung”: chỉ thay đổi khi cả nhóm thống nhất để tránh làm hỏng mã của thành viên khác.
+- Mỗi thuật toán có file `evaluate.py` riêng, nhưng đều dùng cùng quy tắc walk-forward trong `src/shared/splits.py`.
+- Mỗi kết quả, mô hình và biểu đồ phải lưu vào thư mục con của đúng thuật toán; không lưu trực tiếp ở thư mục gốc.
 ## Lộ trình
 
 | Giai đoạn | Kết quả cần đạt |
@@ -205,6 +248,7 @@ Kết quả chỉ phục vụ mục đích nghiên cứu và học thuật, khô
 ## Nhận xét độ khó
 
 Đề tài ở mức **khá đến nâng cao (4/5)**, cân bằng giữa lý thuyết, lập trình và trực quan hóa. Dữ liệu và mã nguồn nền tương đối đầy đủ, phù hợp để xây dựng dự án có chiều sâu với rủi ro triển khai vừa phải.
+
 
 
 
