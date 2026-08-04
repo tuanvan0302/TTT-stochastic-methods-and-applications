@@ -1,0 +1,93 @@
+{
+  "source": "data/raw/stock_market_data_large.csv",
+  "generated_file": "data/processed/market_features.csv",
+  "raw_rows_after_basic_validation": 11319,
+  "processed_rows": 11299,
+  "dropped_for_lags_and_rolling_windows": 20,
+  "date_min": "2010-01-29",
+  "date_max": "2062-04-24",
+  "split_counts": {
+    "train": 7909,
+    "validation": 1695,
+    "test": 1695
+  },
+  "feature_columns": [
+    "log_return",
+    "simple_return",
+    "intraday_return",
+    "intraday_range",
+    "volume_log_change",
+    "volatility_5",
+    "volatility_20",
+    "return_mean_5",
+    "volume_zscore_20",
+    "RSI",
+    "MACD",
+    "Sentiment"
+  ],
+  "standardized_feature_columns": [
+    "log_return_z",
+    "simple_return_z",
+    "intraday_return_z",
+    "intraday_range_z",
+    "volume_log_change_z",
+    "volatility_5_z",
+    "volatility_20_z",
+    "return_mean_5_z",
+    "volume_zscore_20_z",
+    "RSI_z",
+    "MACD_z",
+    "Sentiment_z"
+  ],
+  "standardization": "Mean and standard deviation are calculated on train rows only.",
+  "train_statistics": {
+    "log_return": {
+      "mean": -0.00020242805663475813,
+      "std": 0.10987814988855447
+    },
+    "simple_return": {
+      "mean": 0.006759773736301787,
+      "std": 0.1721592911783761
+    },
+    "intraday_return": {
+      "mean": 0.00030325753759597715,
+      "std": 0.04701685837146328
+    },
+    "intraday_range": {
+      "mean": 0.06528048415659178,
+      "std": 0.17346134627071919
+    },
+    "volume_log_change": {
+      "mean": -0.00012494175385110198,
+      "std": 1.1508126721899707
+    },
+    "volatility_5": {
+      "mean": 0.04400714064045533,
+      "std": 0.1061321300576332
+    },
+    "volatility_20": {
+      "mean": 0.04755957534580784,
+      "std": 0.10098969982511218
+    },
+    "return_mean_5": {
+      "mean": -0.00023981822513511925,
+      "std": 0.03878979486020839
+    },
+    "volume_zscore_20": {
+      "mean": -0.00033750252299947993,
+      "std": 0.9755366842165484
+    },
+    "RSI": {
+      "mean": 49.82459911430412,
+      "std": 15.16126737873099
+    },
+    "MACD": {
+      "mean": -0.035192187701286765,
+      "std": 2.271500208538485
+    },
+    "Sentiment": {
+      "mean": -0.004701493998245404,
+      "std": 0.5750652399784405
+    }
+  }
+}
