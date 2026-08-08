@@ -40,3 +40,5 @@ Thumbs.db
 
 # CodeGraph local index
 .codegraph/
+overleaf/
+tuandv_note.txt
