@@ -1,0 +1,51 @@
+{
+  "data_path": "D:\\Master\\2025T2\\TTT-stochastic-methods-and-applications\\data\\processed\\market_features.csv",
+  "rows": 11299,
+  "split_counts": {
+    "train": 7909,
+    "validation": 1695,
+    "test": 1695
+  },
+  "feature_columns": [
+    "log_return_z",
+    "simple_return_z",
+    "intraday_return_z",
+    "intraday_range_z",
+    "volume_log_change_z",
+    "volatility_5_z",
+    "volatility_20_z",
+    "return_mean_5_z",
+    "volume_zscore_20_z",
+    "RSI_z",
+    "MACD_z",
+    "Sentiment_z"
+  ],
+  "grid_size": 40,
+  "primary_metric": "bic",
+  "minimum_state_share": 0.01,
+  "best_result": {
+    "n_components": 4,
+    "covariance_type": "full",
+    "seed": 0,
+    "status": "ok",
+    "train_log_likelihood": 25708.77238452437,
+    "train_avg_log_likelihood": 3.2505718023169012,
+    "validation_log_likelihood": -1504.1429808331497,
+    "validation_avg_log_likelihood": -0.8873999886921238,
+    "n_parameters": 375,
+    "aic": -50667.54476904874,
+    "bic": -48051.63603260396,
+    "converged": true,
+    "iterations": 78,
+    "min_state_share": 0.06069035276267543,
+    "max_state_share": 0.5292704513844987,
+    "state_counts": "[2158, 1085, 480, 4186]"
+  },
+  "final_fit_splits": [
+    "train",
+    "validation"
+  ],
+  "final_fit_log_likelihood": 25243.883363500398,
+  "model_path": "D:\\Master\\2025T2\\TTT-stochastic-methods-and-applications\\models\\gaussian_hmm\\best_hmm.pkl",
+  "created_at_utc": "2026-08-08T16:24:38.394871+00:00"
+}
