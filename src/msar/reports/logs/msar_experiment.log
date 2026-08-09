@@ -1,0 +1,135 @@
+Thư mục lưu Ảnh biểu đồ : /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar
+Thư mục lưu File Log   : /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/logs/msar_experiment.log
+
+=========================================================
+  BẮT ĐẦU CHUỖI THỬ NGHIỆM MS-AR (2 Mô hình)
+  Kích thước Train: 7909 | Val: 1695 | Test: 1695
+=========================================================
+
+=========================================================
+   ĐANG CHẠY CẤU HÌNH: MS-AR Thuần túy (Pure)
+=========================================================
+-> Hoàn tất MS-AR Thuần túy (Pure)! AIC (Test): 4760.94 | LogLik (Test): -2365.47
+
+=========================================================
+   ĐANG CHẠY CẤU HÌNH: MS-AR Mở rộng (Enhanced)
+=========================================================
+-> Hoàn tất MS-AR Mở rộng (Enhanced)! AIC (Test): 4878.14 | LogLik (Test): -2421.07
+
+=========================================================
+        BẢNG SO SÁNH AIC / BIC / LOG-LIKELIHOOD CHUNG
+=========================================================
+                   Model      Split  N_Rows  Log_Likelihood          AIC          BIC
+  MS-AR Thuần túy (Pure)      Train    7908     1187.533632 -2345.067264 -2240.432811
+  MS-AR Thuần túy (Pure) Validation    1694     -480.584469   991.168938  1072.691656
+  MS-AR Thuần túy (Pure)       Test    1694    -2365.468794  4760.937588  4842.460306
+MS-AR Mở rộng (Enhanced)      Train    7908     1376.125145 -2716.250290 -2590.688946
+MS-AR Mở rộng (Enhanced) Validation    1694     -472.454225   980.908450  1078.735711
+MS-AR Mở rộng (Enhanced)       Test    1694    -2421.071890  4878.143780  4975.971042
+
+=========================================================
+   THỐNG KÊ ĐẶC TÍNH TÀI CHÍNH THEO TRẠNG THÁI (OUT-OF-SAMPLE & IN-SAMPLE)
+=========================================================
+                                        Model  Count   Pct_Days  Mean_Log_Return  Std_Log_Return  Mean_Volatility_20   Mean_RSI  Mean_Sentiment
+Train_Regime_0         MS-AR Thuần túy (Pure)   4544  57.460799        -0.000020        0.010348            0.010049  49.972499       -0.000619
+Train_Regime_1         MS-AR Thuần túy (Pure)   2277  28.793627        -0.000367        0.030418            0.031932  49.671584       -0.006851
+Train_Regime_2         MS-AR Thuần túy (Pure)   1087  13.745574        -0.000639        0.292449            0.237125  49.561308       -0.017358
+Validation_Regime_0    MS-AR Thuần túy (Pure)     44   2.597403         0.000952        0.015328            0.016341  52.107522       -0.056117
+Validation_Regime_1    MS-AR Thuần túy (Pure)   1592  93.978749         0.000429        0.032485            0.033408  50.575259       -0.010296
+Validation_Regime_2    MS-AR Thuần túy (Pure)     58   3.423849         0.009388        0.162414            0.137204  52.867009        0.121902
+Test_Regime_1          MS-AR Thuần túy (Pure)   1138  67.178276        -0.000867        0.043467            0.046704  49.615395        0.021400
+Test_Regime_2          MS-AR Thuần túy (Pure)    556  32.821724         0.000960        0.380202            0.314468  50.390985       -0.006921
+Train_Regime_0       MS-AR Mở rộng (Enhanced)   4411  55.778958         0.000093        0.010051            0.009880  50.259907       -0.000596
+Train_Regime_1       MS-AR Mở rộng (Enhanced)   2371  29.982296        -0.000539        0.028913            0.030164  49.164390       -0.007443
+Train_Regime_2       MS-AR Mở rộng (Enhanced)   1126  14.238746        -0.000668        0.287591            0.231819  49.542768       -0.015100
+Validation_Regime_1  MS-AR Mở rộng (Enhanced)   1632  96.340024         0.000308        0.031879            0.032882  50.632668       -0.012448
+Validation_Regime_2  MS-AR Mở rộng (Enhanced)     62   3.659976         0.012373        0.158418            0.132253  52.295436        0.137499
+Test_Regime_1        MS-AR Mở rộng (Enhanced)   1102  65.053129        -0.000748        0.042171            0.046173  49.641795        0.026104
+Test_Regime_2        MS-AR Mở rộng (Enhanced)    592  34.946871         0.000628        0.368878            0.299175  50.294677       -0.013954
+
+=========================================================
+   PHÂN TÍCH & BÓC TÁCH Ý NGHĨA CÁC TRẠNG THÁI (REGIME DIAGNOSTICS)
+=========================================================
+
+ MÔ HÌNH: [MS-AR Thuần túy (Pure)]
+-----------------------------------------------------------------
+
+ REGIME 0: BÌNH ỔN / ĐI NGANG (Low Volatility / Calm)
+   • Đánh giá chung  : Rủi ro rất thấp. Thị trường tích lũy biến động nhỏ.
+   • Độ biến động (Std) trung bình : 0.0128 (~1.28%/ngày)
+   • Lợi suất trung bình           : 0.000466
+   • Chỉ số RSI trung bình        : 51.04
+   • Điểm Sentiment trung bình    : -0.0284
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  4544 ngày ( 57.46%) | Std: 0.0103 | Vol20: 0.0100
+     - Tập [Validation]:    44 ngày (  2.60%) | Std: 0.0153 | Vol20: 0.0163
+
+ REGIME 1: BIẾN ĐỘNG VỪA (Moderate Volatility / Normal)
+   • Đánh giá chung  : Rủi ro trung bình. Thị trường xuất hiện sóng tăng/giảm ngắn hạn.
+   • Độ biến động (Std) trung bình : 0.0355 (~3.55%/ngày)
+   • Lợi suất trung bình           : -0.000268
+   • Chỉ số RSI trung bình        : 49.95
+   • Điểm Sentiment trung bình    : 0.0014
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  2277 ngày ( 28.79%) | Std: 0.0304 | Vol20: 0.0319
+     - Tập [Validation]:  1592 ngày ( 93.98%) | Std: 0.0325 | Vol20: 0.0334
+     - Tập [Test      ]:  1138 ngày ( 67.18%) | Std: 0.0435 | Vol20: 0.0467
+
+ REGIME 2: HOẢNG LOẠN / KHỦNG HOẢNG (High Volatility / Crisis)
+   • Đánh giá chung  : Rủi ro CỰC CAO. Giá cổ phiếu dao động giật cục với biên độ lớn.
+   • Độ biến động (Std) trung bình : 0.2784 (~27.84%/ngày)
+   • Lợi suất trung bình           : 0.003236
+   • Chỉ số RSI trung bình        : 50.94
+   • Điểm Sentiment trung bình    : 0.0325
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  1087 ngày ( 13.75%) | Std: 0.2924 | Vol20: 0.2371
+     - Tập [Validation]:    58 ngày (  3.42%) | Std: 0.1624 | Vol20: 0.1372
+     - Tập [Test      ]:   556 ngày ( 32.82%) | Std: 0.3802 | Vol20: 0.3145
+
+ MÔ HÌNH: [MS-AR Mở rộng (Enhanced)]
+-----------------------------------------------------------------
+
+ REGIME 0: BÌNH ỔN / ĐI NGANG (Low Volatility / Calm)
+   • Đánh giá chung  : Rủi ro rất thấp. Thị trường tích lũy biến động nhỏ.
+   • Độ biến động (Std) trung bình : 0.0101 (~1.01%/ngày)
+   • Lợi suất trung bình           : 0.000093
+   • Chỉ số RSI trung bình        : 50.26
+   • Điểm Sentiment trung bình    : -0.0006
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  4411 ngày ( 55.78%) | Std: 0.0101 | Vol20: 0.0099
+
+ REGIME 1: BIẾN ĐỘNG VỪA (Moderate Volatility / Normal)
+   • Đánh giá chung  : Rủi ro trung bình. Thị trường xuất hiện sóng tăng/giảm ngắn hạn.
+   • Độ biến động (Std) trung bình : 0.0343 (~3.43%/ngày)
+   • Lợi suất trung bình           : -0.000327
+   • Chỉ số RSI trung bình        : 49.81
+   • Điểm Sentiment trung bình    : 0.0021
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  2371 ngày ( 29.98%) | Std: 0.0289 | Vol20: 0.0302
+     - Tập [Validation]:  1632 ngày ( 96.34%) | Std: 0.0319 | Vol20: 0.0329
+     - Tập [Test      ]:  1102 ngày ( 65.05%) | Std: 0.0422 | Vol20: 0.0462
+
+ REGIME 2: HOẢNG LOẠN / KHỦNG HOẢNG (High Volatility / Crisis)
+   • Đánh giá chung  : Rủi ro CỰC CAO. Giá cổ phiếu dao động giật cục với biên độ lớn.
+   • Độ biến động (Std) trung bình : 0.2716 (~27.16%/ngày)
+   • Lợi suất trung bình           : 0.004111
+   • Chỉ số RSI trung bình        : 50.71
+   • Điểm Sentiment trung bình    : 0.0361
+   • Chi tiết phân bổ theo tập dữ liệu:
+     - Tập [Train     ]:  1126 ngày ( 14.24%) | Std: 0.2876 | Vol20: 0.2318
+     - Tập [Validation]:    62 ngày (  3.66%) | Std: 0.1584 | Vol20: 0.1323
+     - Tập [Test      ]:   592 ngày ( 34.95%) | Std: 0.3689 | Vol20: 0.2992
+
+=========================================================
+          ĐANG TẠO VÀ LƯU CÁC BIỂU ĐỒ HÌNH ẢNH
+=========================================================
+ -> Đã lưu ảnh: /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar/01_model_metric_comparison.png
+ -> Đã lưu ảnh: /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar/02_transition_matrices.png
+ -> Đã lưu ảnh: /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar/03_out_of_sample_volatility.png
+ -> Đã lưu ảnh: /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar/04_regimes_over_time_test.png
+
+=========================================================
+   THỰC NGHIỆM HOÀN TẤT THÀNH CÔNG!
+   - File Báo cáo chi tiết  : /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/logs/msar_experiment.log
+   - Tất cả Biểu đồ (4 ảnh) : /teamspace/studios/this_studio/TTT-stochastic-methods-and-applications/src/msar/reports/figures/msar
+=========================================================
